@@ -1,4 +1,5 @@
 import 'package:liblend_mobile_application/pages/splash_page.dart';
+import 'package:liblend_mobile_application/theme/theme_data.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
@@ -7,11 +8,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'LibLend',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-      ),
+      theme: getApplicationTheme(),
       home: SplashPage(),
     );
   }

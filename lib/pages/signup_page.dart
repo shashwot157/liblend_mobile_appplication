@@ -1,5 +1,8 @@
 import 'package:liblend_mobile_application/pages/dashboard_page.dart';
 import 'package:liblend_mobile_application/pages/login_page.dart';
+import 'package:liblend_mobile_application/theme/theme_data.dart';
+import 'package:liblend_mobile_application/widgets/app_text_field.dart';
+import 'package:liblend_mobile_application/widgets/auth_header.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignupPage extends StatefulWidget {
@@ -18,9 +21,6 @@ class _SignupPageState extends State<SignupPage> {
   final _gap = SizedBox(height: 16);
 
   final _globalKey = GlobalKey<FormState>();
-
-  bool hidePassword = true;
-  bool hideConfirm = true;
 
   String? validateName(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -98,172 +98,67 @@ class _SignupPageState extends State<SignupPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: double.infinity,
-              color: Color(0xFF063830),
-              child: SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Color(0xFF0B5F57),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          Icons.menu_book_outlined,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(width: 12),
-                      Text(
-                        "LibLend",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            AuthHeader(),
             Form(
               key: _globalKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       "Create your account",
                       style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    _gap,
-                    Text(
-                      "Full name",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextFormField(
+                    SizedBox(height: 24),
+                    AppTextField(
+                      label: "Full name",
                       controller: nameController,
-                      decoration: InputDecoration(border: InputBorder.none),
                       validator: validateName,
                     ),
                     _gap,
-                    Text(
-                      "Email",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextFormField(
+                    AppTextField(
+                      label: "Email",
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(border: InputBorder.none),
                       validator: validateEmail,
                     ),
                     _gap,
-                    Text(
-                      "Phone",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextFormField(
+                    AppTextField(
+                      label: "Phone",
                       controller: phoneController,
                       keyboardType: TextInputType.phone,
-                      decoration: InputDecoration(border: InputBorder.none),
                       validator: validatePhone,
                     ),
                     _gap,
-                    Text(
-                      "Password",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextFormField(
+                    AppTextField(
+                      label: "Password",
                       controller: passwordController,
-                      obscureText: hidePassword,
-                      decoration: InputDecoration(
-                        hintText: "Enter your password",
-                        border: InputBorder.none,
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              hidePassword = !hidePassword;
-                            });
-                          },
-                          icon: Icon(
-                            hidePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                        ),
-                      ),
+                      hintText: "Enter your password",
+                      isPassword: true,
                       validator: validatePassword,
                     ),
                     _gap,
-                    Text(
-                      "Confirm password",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextFormField(
+                    AppTextField(
+                      label: "Confirm password",
                       controller: confirmController,
-                      obscureText: hideConfirm,
-                      decoration: InputDecoration(
-                        hintText: "Confirm your password",
-                        border: InputBorder.none,
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              hideConfirm = !hideConfirm;
-                            });
-                          },
-                          icon: Icon(
-                            hideConfirm
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                        ),
-                      ),
+                      hintText: "Confirm your password",
+                      isPassword: true,
                       validator: validateConfirm,
                     ),
-                    _gap,
+                    SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
-                      height: 52,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFF0B5F57),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
                         onPressed: signup,
-                        child: Text(
-                          "Sign up",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
+                        child: Text("Sign up"),
                       ),
                     ),
+                    SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -280,8 +175,8 @@ class _SignupPageState extends State<SignupPage> {
                           child: Text(
                             "Log in",
                             style: TextStyle(
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold,
+                              color: AppColors.darkGreen,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),

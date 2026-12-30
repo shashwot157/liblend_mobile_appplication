@@ -1,5 +1,8 @@
 import 'package:liblend_mobile_application/pages/dashboard_page.dart';
 import 'package:liblend_mobile_application/pages/signup_page.dart';
+import 'package:liblend_mobile_application/theme/theme_data.dart';
+import 'package:liblend_mobile_application/widgets/app_text_field.dart';
+import 'package:liblend_mobile_application/widgets/auth_header.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
@@ -15,8 +18,6 @@ class _LoginPageState extends State<LoginPage> {
   final _gap = SizedBox(height: 16);
 
   final _globalKey = GlobalKey<FormState>();
-
-  bool hidePassword = true;
 
   String? validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -61,139 +62,66 @@ class _LoginPageState extends State<LoginPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: double.infinity,
-              color: Color(0xFF063830),
-              child: SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Color(0xFF0B5F57),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          Icons.menu_book_outlined,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(width: 12),
-                      Text(
-                        "LibLend",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            AuthHeader(),
             Form(
               key: _globalKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       "Welcome back",
                       style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     SizedBox(height: 8),
-                    Text("Log in to your account"),
-                    _gap,
                     Text(
-                      "Email",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      "Log in to your account",
+                      style: TextStyle(color: AppColors.muted),
                     ),
-                    TextFormField(
+                    SizedBox(height: 24),
+                    AppTextField(
+                      label: "Email",
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(border: InputBorder.none),
                       validator: validateEmail,
                     ),
                     _gap,
-                    Text(
-                      "Password",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextFormField(
+                    AppTextField(
+                      label: "Password",
                       controller: passwordController,
-                      obscureText: hidePassword,
-                      decoration: InputDecoration(
-                        hintText: "Enter your password",
-                        border: InputBorder.none,
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              hidePassword = !hidePassword;
-                            });
-                          },
-                          icon: Icon(
-                            hidePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                        ),
-                      ),
+                      hintText: "Enter your password",
+                      isPassword: true,
                       validator: validatePassword,
                     ),
+                    SizedBox(height: 12),
                     Align(
                       alignment: Alignment.centerRight,
                       child: Text(
                         "Forgot password?",
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.darkGreen,
                         ),
                       ),
                     ),
-                    _gap,
+                    SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
-                      height: 52,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFF0B5F57),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
                         onPressed: login,
-                        child: Text(
-                          "Log in",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
+                        child: Text("Log in"),
                       ),
                     ),
-                    SizedBox(height: 8),
+                    SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
-                      height: 52,
                       child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: Color(0xFF0B5F57)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
                         onPressed: () {
                           Navigator.push(
                             context,
@@ -202,13 +130,7 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                           );
                         },
-                        child: Text(
-                          "Create a student account",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        child: Text("Create a student account"),
                       ),
                     ),
                   ],

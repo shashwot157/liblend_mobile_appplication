@@ -1,4 +1,5 @@
 import 'package:liblend_mobile_application/pages/onboarding_one_page.dart';
+import 'package:liblend_mobile_application/theme/theme_data.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashPage extends StatefulWidget {
@@ -26,7 +27,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF063830),
+      backgroundColor: AppColors.darkGreen,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -34,17 +35,21 @@ class _SplashPageState extends State<SplashPage> {
             Container(
               padding: EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: Color(0xFF0B5F57),
+                color: AppColors.teal,
                 borderRadius: BorderRadius.circular(28),
               ),
-              child: Icon(Icons.menu_book_outlined, size: 64, color: Colors.white),
+              child: Icon(
+                Icons.menu_book_outlined,
+                size: 64,
+                color: Colors.white,
+              ),
             ),
             _gap,
             Text(
               "LibLend",
               style: TextStyle(
                 fontSize: 32,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),
             ),
